@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lay Rich | Premium Minimalist Loungewear & Clothing</title>
+  <meta name="description" content="Explore Lay Rich: A premium minimalist clothing shop for high-quality, budget-friendly ladies homely wears, kids fashion, and lifestyle accessories.">
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Load Scripts -->
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- THE SPLIT WIPE PAGE TRANSITION LAYER -->
+  <div class="split-transition" id="split-transition">
+    <div class="left-half"></div>
+    <div class="split-logo">LAY RICH</div>
+    <div class="right-half"></div>
+  </div>
+
+  <!-- HEADER & NAVIGATION -->
+  <header>
+    <!-- Left: Section links -->
+    <nav class="nav-links">
+      <a href="#" data-page-target="ladies">Ladies</a>
+      <a href="#" data-page-target="kids">Kids</a>
+      <a href="#" data-page-target="accessories">Accessories</a>
+      <a href="#" data-page-target="sale" class="sale-link">Sale</a>
+    </nav>
+
+    <!-- Center: Brand Logo (ZARA Typography style) -->
+    <div class="logo-container">
+      <div class="logo-zara" id="brand-logo">
+        <span>L</span><span>a</span><span>y</span>&nbsp;<span>R</span><span>i</span><span>c</span><span>h</span>
+      </div>
+    </div>
+
+    <!-- Right: Customer actions -->
+    <div class="header-actions">
+      <a href="#" id="account-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        Account
+      </a>
+      <a href="#" id="cart-btn" class="cart-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        Cart
+        <span class="cart-count" style="display: none;">0</span>
+      </a>
+      
+      <!-- Mobile menu button -->
+      <div class="menu-toggle" id="menu-toggle-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- BACKGROUND OVERLAYS -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- RIGHT SLIDE-OUT: CART DRAWER -->
+  <div class="slide-drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title">Shopping Cart</h3>
+      <div class="drawer-close-btn">&times;</div>
+    </div>
+    <div class="drawer-content" id="cart-items">
+      <!-- Injected dynamically by JS -->
+    </div>
+    <div class="drawer-footer" id="cart-footer">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="cart-total-price">$0.00</span>
+      </div>
+      <button class="checkout-btn" id="checkout-cta">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- RIGHT SLIDE-OUT: ACCOUNT PORTAL -->
+  <div class="slide-drawer" id="account-drawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title">My Profile</h3>
+      <div class="drawer-close-btn">&times;</div>
+    </div>
+    <div class="drawer-content" id="account-drawer-content">
+      <!-- Injected dynamically by JS -->
+    </div>
+  </div>
+
+  <!-- MAIN PAGE CONTENT SECTIONS -->
+  <main>
+    
+    <!-- 1. HOMEPAGE -->
+    <section class="page-section active" id="home-page">
+      <div class="promo-strip">
+        Free shipping on orders over $50 • High Quality • Cheap and Good Prices
+      </div>
+      
+      <div class="hero-container">
+        <div class="hero-content">
+          <p class="hero-subtitle">NEW ARRIVALS</p>
+          <h1 class="hero-title">Cozy Homely<br>Aesthetics</h1>
+          <p class="hero-description">
+            Discover our premium minimalist loungewear, soft pajamas, and casual dresses tailored for your comfortable daily wear. Elevated styles at accessible prices.
+          </p>
+          <button class="hero-btn" data-page-target="ladies">Explore Ladies</button>
+          
+          <div class="hero-scroll-indicator">
+            <span>Scroll</span>
+            <div class="hero-scroll-line"></div>
+          </div>
+        </div>
+        <div class="hero-image-area">
+          <img class="hero-img" src="assets/hero-lady.png" alt="Lay Rich Lady Lounge Campaign">
+        </div>
+      </div>
+
+      <!-- Categories Navigation Blocks Grid -->
+      <section class="catalog-layout" style="background-color: var(--bg-primary);">
+        <div class="catalog-title-wrapper" style="margin-bottom: 40px;">
+          <h2 class="catalog-title">Shop by Category</h2>
+          <p class="catalog-subtitle">Clean design meets affordable luxury</p>
+        </div>
+        <div class="product-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+          
+          <div class="product-card revealed" style="cursor: pointer;" data-page-target="ladies">
+            <div class="product-img-wrapper" style="aspect-ratio: 4/5;">
+              <img class="product-card-img" src="assets/category-ladies.png" alt="Ladies Wear Collection">
+              <div class="quick-add-btn" style="transform: translateY(0); background-color: var(--bg-dark); color: #fff; border: none;">Shop Ladies</div>
+            </div>
+            <h3 class="product-title" style="text-align: center; text-transform: uppercase; margin-top: 10px; font-weight: 600;">Ladies Loungewear</h3>
+          </div>
+
+          <div class="product-card revealed" style="cursor: pointer;" data-page-target="kids">
+            <div class="product-img-wrapper" style="aspect-ratio: 4/5;">
+              <img class="product-card-img" src="assets/category-kids.png" alt="Kids Wear Collection">
+              <div class="quick-add-btn" style="transform: translateY(0); background-color: var(--bg-dark); color: #fff; border: none;">Shop Kids</div>
+            </div>
+            <h3 class="product-title" style="text-align: center; text-transform: uppercase; margin-top: 10px; font-weight: 600;">Kids Collection</h3>
+          </div>
+
+          <div class="product-card revealed" style="cursor: pointer;" data-page-target="accessories">
+            <div class="product-img-wrapper" style="aspect-ratio: 4/5;">
+              <img class="product-card-img" src="assets/category-accessories.png" alt="Accessories Collection">
+              <div class="quick-add-btn" style="transform: translateY(0); background-color: var(--bg-dark); color: #fff; border: none;">Shop Accessories</div>
+            </div>
+            <h3 class="product-title" style="text-align: center; text-transform: uppercase; margin-top: 10px; font-weight: 600;">Aesthetic Accessories</h3>
+          </div>
+
+        </div>
+      </section>
+    </section>
+
+    <!-- 2. LADIES CATEGORY PAGE -->
+    <section class="page-section" id="ladies-page">
+      <!-- Injected dynamically by JS -->
+    </section>
+
+    <!-- 3. KIDS CATEGORY PAGE -->
+    <section class="page-section" id="kids-page">
+      <!-- Injected dynamically by JS -->
+    </section>
+
+    <!-- 4. ACCESSORIES CATEGORY PAGE -->
+    <section class="page-section" id="accessories-page">
+      <!-- Injected dynamically by JS -->
+    </section>
+
+    <!-- 5. SALE CATEGORY PAGE -->
+    <section class="page-section" id="sale-page">
+      <!-- Injected dynamically by JS -->
+    </section>
+
+    <!-- 6. ORDERS VIEW PAGE -->
+    <section class="page-section" id="orders-page">
+      <!-- Injected dynamically by JS -->
+    </section>
+
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4 class="footer-col-title">Shop</h4>
+        <ul class="footer-links">
+          <li><a href="#" data-page-target="ladies">Ladies Loungewear</a></li>
+          <li><a href="#" data-page-target="kids">Kids Clothing</a></li>
+          <li><a href="#" data-page-target="accessories">Accessories</a></li>
+          <li><a href="#" data-page-target="sale">Special Reductions</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h4 class="footer-col-title">Corporate Info</h4>
+        <ul class="footer-links">
+          <li><a href="#">Career at Lay Rich</a></li>
+          <li><a href="#">About Lay Rich Group</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Help</h4>
+        <ul class="footer-links">
+          <li><a href="#">Customer Service</a></li>
+          <li><a href="#" id="footer-account-link" data-page-target="orders">My Profile & Orders</a></li>
+          <li><a href="#">Store Locator</a></li>
+          <li><a href="#">Legal & Privacy</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Newsletter</h4>
+        <p style="font-size: 12px; color: var(--text-medium); margin-bottom: 15px;">
+          Become a member & receive 10% off your first purchase.
+        </p>
+        <form style="display: flex; gap: 10px;" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+          <input class="form-input" style="flex: 1; padding: 10px; font-size:12px;" type="email" placeholder="Enter your email" required>
+          <button class="primary-btn" style="margin: 0; padding: 10px 15px; font-size: 10px;" type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="footer-logo">LAY RICH</div>
+      <p>&copy; 2026 Lay Rich Fashion Group. All rights reserved. Designed with premium minimalist standards.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
